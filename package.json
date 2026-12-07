@@ -1,0 +1,8 @@
+{
+  "name": "awakening-contracts",
+  "private": true,
+  "type": "module",
+  "dependencies": {
+    "viem": "2.55.10"
+  }
+}

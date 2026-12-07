@@ -1,0 +1,12 @@
+{
+  "chainId": 421614,
+  "sourceCommit": "ff6595e2cc50a6d6d45d50b10246eedb30df42a0",
+  "deployer": "0x3b6052002Ab7f2513225f215B0CD42cA08c6a139",
+  "claimAmount": "10000000",
+  "symbol": "tUSDG",
+  "decimals": 6,
+  "deployTx": "0xc68f58f14078a3629ec092656f788d57b1ef4a501726e1270128871c43e7c117",
+  "address": "0x4715177c2b61a6ae09dc86d9466a55b1ada40c17",
+  "claimTx": "0x1373c527436a8c22ac148441af06553364405a3b86c2a10b995d9efdbad8bfac",
+  "verified": true
+}

@@ -1,0 +1,96 @@
+// SPDX-License-Identifier: GPL-2.0-or-later
+// Copyright (c) 2025 Morpho Association
+pragma solidity ^0.8.0;
+
+import {BaseTest} from "./BaseTest.sol";
+import {ERC20} from "./erc20s/ERC20.sol";
+import {SafeTransferLib} from "../src/libraries/SafeTransferLib.sol";
+import {IFlashLoanCallback} from "../src/interfaces/ICallbacks.sol";
+import {CALLBACK_SUCCESS} from "../src/libraries/ConstantsLib.sol";
+import {EventsLib} from "../src/libraries/EventsLib.sol";
+
+contract FlashLoanTest is BaseTest, IFlashLoanCallback {
+    address[] internal recordedTokens;
+    uint256[] internal recordedAmounts;
+    address internal recordedCaller;
+    bytes internal recordedData;
+    bool internal discardToken = false;
+
+    function testFlashLoan(uint256 amount0, uint256 amount1, uint256 amount2, bytes memory data, address caller)
+        public
+    {
+        amount0 = bound(amount0, 1, type(uint256).max);
+        amount1 = bound(amount1, 1, type(uint256).max);
+        amount2 = bound(amount2, 1, type(uint256).max);
+
+        address[] memory tokens = new address[](3);
+        tokens[0] = address(loanToken);
+        tokens[1] = address(collateralToken1);
+        tokens[2] = address(collateralToken2);
+        uint256[] memory amounts = new uint256[](3);
+        amounts[0] = amount0;
+        amounts[1] = amount1;
+        amounts[2] = amount2;
+
+        for (uint256 i = 0; i < tokens.length; i++) {
+            deal(tokens[i], address(awakening), amounts[i]);
+        }
+
+        vm.expectEmit();
+        emit EventsLib.FlashLoan(caller, tokens, amounts, address(this));
+
+        vm.prank(caller);
+        awakening.flashLoan(tokens, amounts, address(this), data);
+
+        assertEq(recordedTokens.length, tokens.length, "recorded tokens length");
+        assertEq(recordedAmounts.length, amounts.length, "recorded amounts length");
+        for (uint256 i = 0; i < tokens.length; i++) {
+            assertEq(recordedTokens[i], tokens[i], "recorded token");
+            assertEq(recordedAmounts[i], amounts[i], "recorded amount");
+            assertEq(ERC20(tokens[i]).balanceOf(address(this)), 0, "balanceOf(this)");
+            assertEq(ERC20(tokens[i]).balanceOf(address(awakening)), amounts[i], "balanceOf(awakening)");
+        }
+        assertEq(recordedCaller, caller, "recorded caller");
+        assertEq(recordedData, data, "recorded data");
+    }
+
+    function testFlashLoanNotReimbursed(uint256 amount0, uint256 amount1, uint256 amount2, bytes memory data) public {
+        amount0 = bound(amount0, 1, type(uint256).max);
+        amount1 = bound(amount1, 1, type(uint256).max);
+        amount2 = bound(amount2, 1, type(uint256).max);
+
+        address[] memory tokens = new address[](3);
+        tokens[0] = address(loanToken);
+        tokens[1] = address(collateralToken1);
+        tokens[2] = address(collateralToken2);
+        uint256[] memory amounts = new uint256[](3);
+        amounts[0] = amount0;
+        amounts[1] = amount1;
+        amounts[2] = amount2;
+
+        discardToken = true;
+
+        for (uint256 i = 0; i < tokens.length; i++) {
+            deal(tokens[i], address(awakening), amounts[i]);
+        }
+
+        vm.expectRevert(); // exact message depends on the token.
+        awakening.flashLoan(tokens, amounts, address(this), data);
+    }
+
+    function onFlashLoan(address caller, address[] memory tokens, uint256[] memory amounts, bytes memory data)
+        external
+        returns (bytes32)
+    {
+        recordedTokens = tokens;
+        recordedAmounts = amounts;
+        recordedCaller = caller;
+        recordedData = data;
+        if (discardToken) {
+            for (uint256 i = 0; i < tokens.length; i++) {
+                SafeTransferLib.safeTransfer(tokens[i], address(0xdead), amounts[i]);
+            }
+        }
+        return CALLBACK_SUCCESS;
+    }
+}

@@ -1,0 +1,88 @@
+{
+  "chainId": 421614,
+  "sourceCommit": "4b7c5dd51fba74fc9a5616cbee38e4e8b9a39d11",
+  "core": "0xd6c39bbd5c95d3a7145d1f272794c451fab9bca7",
+  "loanToken": "0x4715177c2b61a6ae09dc86d9466a55b1ada40c17",
+  "oracles": {
+    "TESLA": "0x02c1f478e952bf59c6d07eb78e53abf863adf002",
+    "NVIDIA": "0x79f3b06429897b36deac94e9e974921c180d58ab"
+  },
+  "markets": [
+    {
+      "id": "0x8f99dca757d05e40d504be9d2b53d48da5dd4335e2fd45ff0ac67d4e8d879814",
+      "label": "BTC / USDG",
+      "purpose": "usdg",
+      "market": {
+        "loanToken": "0x4715177c2b61a6ae09dc86d9466a55b1ada40c17",
+        "collateralParams": [
+          {
+            "token": "0xc1790b5495549bff3e4cce51970668ba6061666a",
+            "oracle": "0x8dfaae482cab9b07c8d5f4ba29903df9cd42c686"
+          }
+        ],
+        "maturity": "1804089329",
+        "maxStrike": "400000000000000000000000000000000000000",
+        "penaltyPct": "50000000000000000",
+        "enterGate": "0x0000000000000000000000000000000000000000"
+      }
+    },
+    {
+      "id": "0xe43b6b3b32d4720b24d6e29c524b6612628933b4bfd33c98938afae25735d2c3",
+      "label": "TESLA / USDG",
+      "purpose": "usdg",
+      "market": {
+        "loanToken": "0x4715177c2b61a6ae09dc86d9466a55b1ada40c17",
+        "collateralParams": [
+          {
+            "token": "0x6fbcb9d30c4542fadda839c62def5957fed68927",
+            "oracle": "0x02c1f478e952bf59c6d07eb78e53abf863adf002"
+          }
+        ],
+        "maturity": "1804089329",
+        "maxStrike": "400000000000000000000000000",
+        "penaltyPct": "50000000000000000",
+        "enterGate": "0x0000000000000000000000000000000000000000"
+      }
+    },
+    {
+      "id": "0xbdaa44eb258f138772d053e403cd6fee3f26855a3766a4fb1ff3a9084cb13f24",
+      "label": "NVIDIA / USDG",
+      "purpose": "usdg",
+      "market": {
+        "loanToken": "0x4715177c2b61a6ae09dc86d9466a55b1ada40c17",
+        "collateralParams": [
+          {
+            "token": "0xdf7f0a6b6c791e966d8b79b492fb652271503333",
+            "oracle": "0x79f3b06429897b36deac94e9e974921c180d58ab"
+          }
+        ],
+        "maturity": "1804089329",
+        "maxStrike": "100000000000000000000000000",
+        "penaltyPct": "50000000000000000",
+        "enterGate": "0x0000000000000000000000000000000000000000"
+      }
+    }
+  ],
+  "transactions": [
+    {
+      "action": "touch BTC/USDG",
+      "hash": "0xc6e1b0bcb02b1bd7dd0395510e8b87afe5ed911fac6db8c585ceb30f777441ee"
+    },
+    {
+      "action": "oracle TESLA",
+      "hash": "0xd436d0a0637d515433e06381cbbd76230ecdab26732c9ef4298d9545b89b13c5"
+    },
+    {
+      "action": "touch TESLA/USDG",
+      "hash": "0xea5739812ebe52455ed08cf7d8bb9d02f7fa9a8605d33ae5a32071564abe8885"
+    },
+    {
+      "action": "oracle NVIDIA",
+      "hash": "0x97ebf4dd221ceb09708e313af7298ac10591a830153e75e58635d086e514644d"
+    },
+    {
+      "action": "touch NVIDIA/USDG",
+      "hash": "0x8d80480d45d8d77d9ef21f818b20e1adeae0a7705fe73b1065f1e5fa976ab27b"
+    }
+  ]
+}

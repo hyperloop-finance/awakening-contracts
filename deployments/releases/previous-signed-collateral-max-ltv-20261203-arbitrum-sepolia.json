@@ -1,0 +1,227 @@
+{
+  "network": "arbitrum-sepolia",
+  "chainId": 421614,
+  "borrowTermsVersion": 1,
+  "release": "signed-collateral-20261128",
+  "deploymentDate": "2026-11-29",
+  "sourceCommit": "c640570594f41bb0d8d68c0a022ccae4519c8a70",
+  "script": "contracts/script/deploy-multichain.mjs",
+  "compiler": "0.8.34",
+  "evmVersion": "cancun",
+  "optimizerRuns": 800,
+  "viaIR": true,
+  "deployer": "0x3b6052002Ab7f2513225f215B0CD42cA08c6a139",
+  "contracts": {
+    "TestBTC": "0xc1790b5495549bff3e4cce51970668ba6061666a",
+    "TestUSDC": "0xa3d01377cd4f3de0ae5fa51b06aba09bfd2c463c",
+    "TestUSDT": "0x16efe1e261576fa05268c8fff74985df50d8f868",
+    "TestTesla": "0x6fbcb9d30c4542fadda839c62def5957fed68927",
+    "TestNVIDIA": "0xdf7f0a6b6c791e966d8b79b492fb652271503333",
+    "TestOracle": "0x8dfaae482cab9b07c8d5f4ba29903df9cd42c686",
+    "Awakening": "0xe04a6bd961236b31e80fde20b8914adbed121434",
+    "OptionVault": "0x61eb958f11a450c14180fbe8dccb4f90b0362143",
+    "AttestedPAT": "0x2b15a7b6a057551c20e93d915e1c8075074774e7",
+    "AwakeningSettlement": "0xc165d3e0a3ef814fe687669036438e1efc959c08",
+    "EcrecoverRatifier": "0x257c643ac3c2d3d8cc21956d5b075be5e40cf0a2",
+    "AwakeningLoans": "0x50c83359744C7C89f9D7f8b1F4e831e3bBC82CfE"
+  },
+  "roles": {
+    "custodian": "0x3b6052002Ab7f2513225f215B0CD42cA08c6a139",
+    "optionKeeper": "0x3b6052002Ab7f2513225f215B0CD42cA08c6a139",
+    "feeSetter": "0x3b6052002Ab7f2513225f215B0CD42cA08c6a139"
+  },
+  "transactions": [
+    {
+      "action": "deploy Awakening",
+      "hash": "0xc7b6169d9fcf4465c48b72b224ff14575919172dba2a425ba8a3dcbf4892fa5e",
+      "block": 333597486,
+      "status": "success"
+    },
+    {
+      "action": "deploy OptionVault",
+      "hash": "0xed1ad22d8ea8a9c810a1b50d01b944c42ef949c6b90071ef8fee3c8d898decaa",
+      "block": 333597501,
+      "status": "success"
+    },
+    {
+      "action": "deploy AttestedPAT",
+      "hash": "0x6b7a8ac2c7dd61f83b73121dc97cac7f10787617cbb083656d9614bfc7ddcd4b",
+      "block": 333597514,
+      "status": "success"
+    },
+    {
+      "action": "deploy AwakeningSettlement",
+      "hash": "0x68f1b0069e439f0181314032189b8521e6909c316be4e71ee829efd7ad9f584f",
+      "block": 333597527,
+      "status": "success"
+    },
+    {
+      "action": "deploy EcrecoverRatifier",
+      "hash": "0xc0391a714e5a538adaafb78db3fa2698fa06c49bf6f950496ce769b8005cf65a",
+      "block": 333597542,
+      "status": "success"
+    },
+    {
+      "action": "setOptionKeeper",
+      "hash": "0xf6aa07bf9bb071e6d9f35d77f8606509f6f269d7eca3474b5437c0763ae427e4",
+      "block": 333597555,
+      "status": "success"
+    },
+    {
+      "action": "setOptionVault",
+      "hash": "0x126b841d7f19157d94c4ac2d21b4eb30c898259f7fc5d4b7420a49de21075c3d",
+      "block": 333597564,
+      "status": "success"
+    },
+    {
+      "action": "setPat",
+      "hash": "0x321581d893c6c3c789e4af05aee34f533ab763d2318eb4b77a7566467a9e6ea7",
+      "block": 333597577,
+      "status": "success"
+    },
+    {
+      "action": "setSettlement",
+      "hash": "0xcffd1153d29d0fe596367d80878c409b8140599714a52a95c3cfb1045281108b",
+      "block": 333597588,
+      "status": "success"
+    },
+    {
+      "action": "setFeeSetter",
+      "hash": "0x667349c904812768bfd4e32c18dbf6e3aa3ad5a54e8ee5dda6665e5cb51b3fe7",
+      "block": 333597602,
+      "status": "success"
+    },
+    {
+      "action": "touchMarket normal",
+      "hash": "0x4bbe9f272c6388fe9eaf286053c2e71d551a65575f82223c8d2ef9e0986f835b",
+      "block": 333597625,
+      "status": "success"
+    },
+    {
+      "action": "touchMarket short",
+      "hash": "0x0dce5effd100f5c614e83902111ef04c48be8a1b9ee75c9baeab9eb0b4ea12ad",
+      "block": 333597640,
+      "status": "success"
+    },
+    {
+      "action": "touchMarket acceptance",
+      "hash": "0x70e4fa95e378bf4dd60694e5555425a99459a65c2b6378708e0c9adde872b410",
+      "block": 333597656,
+      "status": "success"
+    },
+    {
+      "action": "faucet TestBTC",
+      "hash": "0xa5019072dcb01c8bfa492ebc86ea71b7101319937b14d2c3236985d9e5fd6468",
+      "block": 333597678,
+      "status": "success"
+    },
+    {
+      "action": "faucet TestUSDC",
+      "hash": "0x0d485970775e11106d3128715e89264f586846333fad8ff81ae65eea720e90ee",
+      "block": 333597697,
+      "status": "success"
+    },
+    {
+      "action": "faucet TestUSDT",
+      "hash": "0x60679036b271bcc1193b2f50fe256bb89bd7a08f3e902a137efaf8c815bda000",
+      "block": 333597726,
+      "status": "success"
+    },
+    {
+      "action": "faucet TestTesla",
+      "hash": "0x6cf8e9aa1117ddf02204ebba811e3238896da5ab842c36e5cfef0e52c5ab1d38",
+      "block": 333597741,
+      "status": "success"
+    },
+    {
+      "action": "faucet TestNVIDIA",
+      "hash": "0xc34116deb01ee181e570af9a59b44ef3a26ddc359ba1ab3472b148ae42bab37a",
+      "block": 333597753,
+      "status": "success"
+    }
+  ],
+  "markets": [
+    {
+      "id": "0xa4935883fd8a29ea6be5df946ddb2dc0c79a42e7dfccbcb520087c6dcb1256fa",
+      "label": "tBTC / tUSDC",
+      "purpose": "normal",
+      "market": {
+        "loanToken": "0xa3d01377cd4f3de0ae5fa51b06aba09bfd2c463c",
+        "collateralParams": [
+          {
+            "token": "0xc1790b5495549bff3e4cce51970668ba6061666a",
+            "oracle": "0x8dfaae482cab9b07c8d5f4ba29903df9cd42c686"
+          }
+        ],
+        "maturity": "1803709746",
+        "maxStrike": "400000000000000000000000000000000000000",
+        "penaltyPct": "50000000000000000",
+        "enterGate": "0x0000000000000000000000000000000000000000"
+      }
+    },
+    {
+      "id": "0x81e8995d9093f981c5c41ccef19e439fdc60ec619891847e14771df8c038d0e5",
+      "label": "tBTC / tUSDC",
+      "purpose": "short-expiry",
+      "market": {
+        "loanToken": "0xa3d01377cd4f3de0ae5fa51b06aba09bfd2c463c",
+        "collateralParams": [
+          {
+            "token": "0xc1790b5495549bff3e4cce51970668ba6061666a",
+            "oracle": "0x8dfaae482cab9b07c8d5f4ba29903df9cd42c686"
+          }
+        ],
+        "maturity": "1795934946",
+        "maxStrike": "400000000000000000000000000000000000000",
+        "penaltyPct": "50000000000000000",
+        "enterGate": "0x0000000000000000000000000000000000000000"
+      }
+    },
+    {
+      "id": "0x5b71480b1293fc8b4676359250a946d97d2803a777249f3aba6f54e54dc6081b",
+      "label": "tBTC / tUSDC",
+      "purpose": "acceptance-short-expiry",
+      "market": {
+        "loanToken": "0xa3d01377cd4f3de0ae5fa51b06aba09bfd2c463c",
+        "collateralParams": [
+          {
+            "token": "0xc1790b5495549bff3e4cce51970668ba6061666a",
+            "oracle": "0x8dfaae482cab9b07c8d5f4ba29903df9cd42c686"
+          }
+        ],
+        "maturity": "1795933986",
+        "maxStrike": "400000000000000000000000000000000000000",
+        "penaltyPct": "50000000000000000",
+        "enterGate": "0x0000000000000000000000000000000000000000"
+      }
+    }
+  ],
+  "verification": {
+    "complete": true,
+    "topLevelContractCodePresent": true,
+    "rolesAndContractLinksReadBack": true,
+    "explorerSourceVerificationCompleted": false,
+    "frontendBackendIntegrationCompleted": true,
+    "integrationProtection": "SIMULATED_TEST_PROTECTION",
+    "acceptanceReport": "contracts/deployments/releases/signed-collateral-20261128-arbitrum-sepolia-acceptance.json"
+  },
+  "firstBlock": 333597486,
+  "testAssets": {
+    "collateral": {
+      "symbol": "tBTC",
+      "decimals": 8,
+      "address": "0xc1790b5495549bff3e4cce51970668ba6061666a"
+    },
+    "loan": {
+      "symbol": "tUSDC",
+      "decimals": 6,
+      "address": "0xa3d01377cd4f3de0ae5fa51b06aba09bfd2c463c"
+    },
+    "notice": "Permissionless faucet tokens with no monetary value. Protection is simulated; no external option execution."
+  },
+  "marketMaturities": {
+    "normal": "1803709746",
+    "short": "1795934946",
+    "acceptance": "1795933986"
+  }
+}

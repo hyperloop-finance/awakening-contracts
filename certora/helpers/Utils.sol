@@ -1,0 +1,54 @@
+// SPDX-License-Identifier: GPL-2.0-or-later
+// Copyright (c) 2025 Morpho Association
+pragma solidity ^0.8.0;
+
+import {Offer, Market} from "../../src/interfaces/IAwakening.sol";
+import {UtilsLib} from "../../src/libraries/UtilsLib.sol";
+import {
+    CALLBACK_SUCCESS,
+    MAX_COLLATERALS_PER_BORROWER,
+    maxSettlementFee as _maxSettlementFee
+} from "../../src/libraries/ConstantsLib.sol";
+
+contract Utils {
+    function hashMarket(Market memory market) external pure returns (bytes32) {
+        return keccak256(abi.encode(market));
+    }
+
+    function getBit(uint128 bitmap, uint256 bit) external pure returns (bool) {
+        return bitmap & (1 << bit) != 0;
+    }
+
+    function setBit(uint128 bitmap, uint256 bit) external pure returns (uint128) {
+        return UtilsLib.setBit(bitmap, bit);
+    }
+
+    function clearBit(uint128 bitmap, uint256 bit) external pure returns (uint128) {
+        return UtilsLib.clearBit(bitmap, bit);
+    }
+
+    function msb(uint128 bitmap) external pure returns (uint256) {
+        return UtilsLib.msb(bitmap);
+    }
+
+    function countBits(uint128 bitmap) external pure returns (uint256) {
+        return UtilsLib.countBits(bitmap);
+    }
+
+    function emptyOffer() external pure returns (Offer memory) {
+        Offer memory offer;
+        return offer;
+    }
+
+    function callbackSuccess() external pure returns (bytes32) {
+        return CALLBACK_SUCCESS;
+    }
+
+    function maxSettlementFee(uint256 index) external pure returns (uint256) {
+        return _maxSettlementFee(index);
+    }
+
+    function maxCollateralsPerBorrower() external pure returns (uint256) {
+        return MAX_COLLATERALS_PER_BORROWER;
+    }
+}

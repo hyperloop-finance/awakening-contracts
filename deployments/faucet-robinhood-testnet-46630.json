@@ -1,0 +1,60 @@
+{
+  "chainId": 46630,
+  "tokens": [
+    {
+      "symbol": "BTC",
+      "onchainSymbol": "tBTC",
+      "name": "Bitcoin",
+      "decimals": 8,
+      "logo": "/tokens/btc.svg",
+      "marketEnabled": true,
+      "address": "0xc1790b5495549bff3e4cce51970668ba6061666a",
+      "claimAmount": "1000",
+      "claimTx": "0x9e62fb8cb5739da77551ecc92c65f98dee6d682cd5192ad50fdda18997bdc306"
+    },
+    {
+      "symbol": "USDC",
+      "onchainSymbol": "tUSDC",
+      "name": "USDC",
+      "decimals": 6,
+      "logo": "/tokens/usdc.svg",
+      "marketEnabled": true,
+      "address": "0xa3d01377cd4f3de0ae5fa51b06aba09bfd2c463c",
+      "claimAmount": "1000",
+      "claimTx": "0x35ab5321806e6928ee26d3f620d16bcf5ba5b62262e8a6eea3978e1c17d00c74"
+    },
+    {
+      "symbol": "USDT",
+      "onchainSymbol": "tUSDT",
+      "name": "USDT",
+      "decimals": 6,
+      "logo": "/tokens/usdt.svg",
+      "marketEnabled": false,
+      "address": "0x16efe1e261576fa05268c8fff74985df50d8f868",
+      "claimAmount": "1000",
+      "claimTx": "0x63119f9e095249819f2aa8b70ce5eb7788480fc70e326254e1b364d0e18a8a98"
+    },
+    {
+      "symbol": "bTesla",
+      "onchainSymbol": "bTesla",
+      "name": "bTesla",
+      "decimals": 18,
+      "logo": "/tokens/tesla.svg",
+      "marketEnabled": false,
+      "address": "0x6fbcb9d30c4542fadda839c62def5957fed68927",
+      "claimAmount": "1000",
+      "claimTx": "0x8cf8f2362a4bd05b119e1bef7255370dbd4dcdc3c397e89d8e21ffc6d25ad129"
+    },
+    {
+      "symbol": "bNVIDIA",
+      "onchainSymbol": "bNVIDIA",
+      "name": "bNVIDIA",
+      "decimals": 18,
+      "logo": "/tokens/nvidia.svg",
+      "marketEnabled": false,
+      "address": "0xdf7f0a6b6c791e966d8b79b492fb652271503333",
+      "claimAmount": "1000",
+      "claimTx": "0xf1b7249e9a63cb9694195042d591381f7122a3bb9c55423a6a74f40440fd9a6e"
+    }
+  ]
+}

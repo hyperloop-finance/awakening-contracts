@@ -1,0 +1,35 @@
+{
+  "network": "arbitrum-sepolia",
+  "core": "0xd6c39bbd5c95d3a7145d1f272794c451fab9bca7",
+  "maxLtv": "50%",
+  "excessLtvRejected": true,
+  "validTakeConfirmed": true,
+  "cancelledAndRefunded": true,
+  "transactions": [
+    {
+      "fn": "setIsAuthorized",
+      "hash": "0x095d62b6eada84915f9301e716662f94541307203ab3055691a6d83b92f14661"
+    },
+    {
+      "fn": "approve",
+      "hash": "0x30f0b8cdd1610faf1fd50cf85749aadaf63492f9ba95bb839eda50254eac347b"
+    },
+    {
+      "fn": "faucet",
+      "hash": "0x34006797b07dc6dd29662925fd49dfac881f2fcf31d34e9145d4fcd03fee646a"
+    },
+    {
+      "fn": "approve",
+      "hash": "0x9eb63472e8f1c754672abfec2e320a77d828309276b24000735bb5f8e527a367"
+    },
+    {
+      "fn": "takeInit",
+      "hash": "0xed438f3eb139e429a82bf6095f28c4df98e8d913ca167de08a1a14a2889ae379"
+    },
+    {
+      "fn": "cancelTake",
+      "hash": "0x8425baf297ae869ebaf10550bfcd4a20931b8e648551a54a122d01ebba29ef7a"
+    }
+  ],
+  "sourceCommit": "44283ed"
+}

@@ -1,0 +1,35 @@
+{
+  "network": "robinhood-testnet",
+  "core": "0x00268d0d38e20b1c4c263d90b2141595f7108cab",
+  "maxLtv": "50%",
+  "excessLtvRejected": true,
+  "validTakeConfirmed": true,
+  "cancelledAndRefunded": true,
+  "transactions": [
+    {
+      "fn": "setIsAuthorized",
+      "hash": "0x6adcf3e6b922c778ce8ef5da40c4b4021b6ccb27c6e09799f5bf454d3c24a4a1"
+    },
+    {
+      "fn": "approve",
+      "hash": "0x5b9ff47006b597c458083e2b4eed1159a1c14ec827631b6f7bbe611632a7e2ad"
+    },
+    {
+      "fn": "faucet",
+      "hash": "0x530f36dbffba239f1371fca3061e8ec5dace8017f0b4734463ce88cca45a56bc"
+    },
+    {
+      "fn": "approve",
+      "hash": "0x53980d5257c880d66fe77e9754afdcad0d486106cd5c481e834e215cefdab9fc"
+    },
+    {
+      "fn": "takeInit",
+      "hash": "0x670c2e4c10803ab028b004810221fc2e74bac7cc624aa8b0e250356c31a4b65b"
+    },
+    {
+      "fn": "cancelTake",
+      "hash": "0x729e9150487a34570814f08a92019f8132eedf4e0e45d3502ad2a4a897bc4997"
+    }
+  ],
+  "sourceCommit": "44283ed"
+}

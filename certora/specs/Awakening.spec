@@ -1,0 +1,113 @@
+// SPDX-License-Identifier: GPL-2.0-or-later
+
+using Utils as Utils;
+
+methods {
+    function multicall(bytes[]) external => HAVOC_ALL DELETE;
+
+    function withdrawable(bytes32 id) external returns (uint128) envfree;
+    function totalUnits(bytes32 id) external returns (uint128) envfree;
+    function claimableSettlementFee(address token) external returns (uint256) envfree;
+    function creditOf(bytes32 id, address user) external returns (uint128) envfree;
+    function debtOf(bytes32 id, address user) external returns (uint128) envfree;
+    function pendingFee(bytes32 id, address user) external returns (uint128) envfree;
+    function tickSpacing(bytes32 id) external returns (uint8) envfree;
+    function Utils.hashMarket(Awakening.Market) external returns (bytes32) envfree;
+
+    function IdLib.toId(Awakening.Market memory market, uint256, address) internal returns (bytes32) => summaryToId(market);
+    function IdLib.storeInCode(Awakening.Market memory, uint256) internal returns (address) => NONDET;
+    function settlementFee(bytes32, uint256) internal returns (uint256) => NONDET;
+
+    // Over-approximate view functions.
+    function TickLib.tickToPrice(uint256) internal returns (uint256) => NONDET;
+    function TickLib.wExp(int256) internal returns (uint256) => NONDET;
+    function UtilsLib.msb(uint128) internal returns (uint256) => NONDET;
+    function UtilsLib.countBits(uint128) internal returns (uint256) => NONDET;
+
+    function UtilsLib.mulDivDown(uint256 x, uint256 y, uint256 d) internal returns (uint256) => summaryMulDiv(x, y, d);
+    function UtilsLib.mulDivUp(uint256 x, uint256 y, uint256 d) internal returns (uint256) => summaryMulDiv(x, y, d);
+}
+
+/// HELPERS ///
+
+definition MAX_CONTINUOUS_FEE() returns uint256 = 317097919;
+
+definition MAX_TTM() returns mathint = 100 * 365 * 86400;
+
+function summaryToId(Awakening.Market market) returns (bytes32) {
+    return Utils.hashMarket(market);
+}
+
+function marketIsCreated(Awakening.Market market) returns (bool) {
+    return tickSpacing(summaryToId(market)) > 0;
+}
+
+persistent ghost mapping(bytes32 => mathint) sumDebt {
+    init_state axiom (forall bytes32 id. sumDebt[id] == 0);
+}
+
+hook Sstore position[KEY bytes32 id][KEY address owner].debt uint128 newDebt (uint128 oldDebt) {
+    sumDebt[id] = sumDebt[id] - to_mathint(oldDebt) + to_mathint(newDebt);
+}
+
+function summaryMulDiv(uint256 x, uint256 y, uint256 d) returns uint256 {
+    uint256 r;
+    require x == 0 => r == 0, "see mulDivZero";
+    require d > 0 && y <= d => r <= x, "see mulDivArgumentLesserThanDenominator";
+    require d > 0 && x <= d && y <= d => x - r <= d - y, "see mulDivResidualBound";
+    return r;
+}
+
+rule takeInputOutputConsistency(env e, Awakening.Offer offer, bytes ratifierData, uint256 unitsInput, address taker, address receiver, address takerCallbackAddress, bytes takerCallbackData) {
+    uint256 buyerAssetsOutput;
+    uint256 sellerAssetsOutput;
+
+    uint256 claimableBefore = claimableSettlementFee(offer.market.loanToken);
+
+    buyerAssetsOutput, sellerAssetsOutput = take(e, offer, ratifierData, unitsInput, taker, receiver, takerCallbackAddress, takerCallbackData);
+
+    // If the input is zero, all the output arguments are zero.
+    assert unitsInput == 0 => buyerAssetsOutput == 0 && sellerAssetsOutput == 0;
+
+    // The claimable settlement fee increases by exactly the spread.
+    assert claimableSettlementFee(offer.market.loanToken) == claimableBefore + buyerAssetsOutput - sellerAssetsOutput;
+}
+
+/// INVARIANTS ///
+
+strong invariant totalUnitsEqualsSumNegativeDebtPlusWithdrawable(bytes32 id)
+    to_mathint(totalUnits(id)) == sumDebt[id] + to_mathint(withdrawable(id));
+
+strong invariant defaultContinuousFeeBoundedAll()
+    forall address token. currentContract.defaultContinuousFee[token] <= MAX_CONTINUOUS_FEE();
+
+strong invariant continuousFeeBounded(bytes32 id)
+    currentContract.marketState[id].continuousFee <= MAX_CONTINUOUS_FEE()
+    {
+        preserved with (env e) {
+            requireInvariant defaultContinuousFeeBoundedAll();
+        }
+    }
+
+strong invariant pendingContinuousFeeBoundedByCredit(bytes32 id, address user)
+    pendingFee(id, user) <= creditOf(id, user)
+    {
+        preserved with (env e) {
+            requireInvariant continuousFeeBounded(id);
+            requireInvariant defaultContinuousFeeBoundedAll();
+        }
+        preserved take(Awakening.Offer offer, bytes ratifierData, uint256 unitsInput, address taker, address receiverIfTakerIsSeller, address takerCallbackAddress, bytes takerCallbackData) with (env e) {
+            requireInvariant continuousFeeBounded(id);
+            requireInvariant defaultContinuousFeeBoundedAll();
+            require to_mathint(offer.market.maturity) <= to_mathint(e.block.timestamp) + MAX_TTM(); // TODO verify this cleanly
+        }
+    }
+
+rule noRemainingContinuousFeeWithoutCredit(bytes32 id, address user) {
+    requireInvariant pendingContinuousFeeBoundedByCredit(id, user);
+    assert creditOf(id, user) == 0 => pendingFee(id, user) == 0;
+}
+
+/// A user cannot have both credit and debt.
+strong invariant noCreditAndDebt(bytes32 id, address user)
+    creditOf(id, user) == 0 || debtOf(id, user) == 0;
