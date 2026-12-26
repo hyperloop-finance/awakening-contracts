@@ -4,8 +4,8 @@ pragma solidity ^0.8.0;
 
 import {BaseTest} from "./BaseTest.sol";
 import {IAwakening, Market, Offer, CollateralParams, Loan} from "../src/interfaces/IAwakening.sol";
-import {OptionVault} from "../src/vault/OptionVault.sol";
-import {AttestedPAT} from "../src/pat/AttestedPAT.sol";
+import {OptionVault} from "../src/vaults/OptionVault.sol";
+import {AttestedPAT} from "../src/options/AttestedPAT.sol";
 import {OptionTerms} from "../src/interfaces/IPAT.sol";
 import {TickLib, MAX_TICK} from "../src/libraries/TickLib.sol";
 import {UtilsLib} from "../src/libraries/UtilsLib.sol";

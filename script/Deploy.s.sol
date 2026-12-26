@@ -5,9 +5,9 @@ pragma solidity ^0.8.0;
 import {Script} from "forge-std/Script.sol";
 import {console2} from "forge-std/console2.sol";
 
-import {Awakening} from "../src/Awakening.sol";
-import {OptionVault} from "../src/vault/OptionVault.sol";
-import {AttestedPAT} from "../src/pat/AttestedPAT.sol";
+import {Awakening} from "../src/core/Awakening.sol";
+import {OptionVault} from "../src/vaults/OptionVault.sol";
+import {AttestedPAT} from "../src/options/AttestedPAT.sol";
 import {AwakeningSettlement} from "../src/settlement/AwakeningSettlement.sol";
 
 /// @dev Deploys the Awakening protocol and wires the roles.

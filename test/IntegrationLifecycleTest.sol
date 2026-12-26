@@ -1,8 +1,8 @@
 // SPDX-License-Identifier: MIT
 pragma solidity 0.8.34;
 import {SettlementTest} from "./SettlementTest.sol";
-import {Signature,EIP712_DOMAIN_TYPEHASH} from "../src/ratifiers/interfaces/IEcrecoverRatifier.sol";
-import {HashLib} from "../src/ratifiers/libraries/HashLib.sol";
+import {Signature,EIP712_DOMAIN_TYPEHASH} from "../src/orders/interfaces/IEcrecoverRatifier.sol";
+import {HashLib} from "../src/orders/libraries/HashLib.sol";
 import {Offer} from "../src/interfaces/IAwakening.sol";
 
 /// Exercises the real single-leaf EcrecoverRatifier with the two-step loan lifecycle.

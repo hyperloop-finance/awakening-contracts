@@ -3,10 +3,10 @@
 pragma solidity ^0.8.0;
 
 import {CollateralParams, Market, Offer} from "../src/interfaces/IAwakening.sol";
-import {SetterRatifier} from "../src/ratifiers/SetterRatifier.sol";
-import {ISetterRatifier} from "../src/ratifiers/interfaces/ISetterRatifier.sol";
+import {SetterRatifier} from "../src/orders/SetterRatifier.sol";
+import {ISetterRatifier} from "../src/orders/interfaces/ISetterRatifier.sol";
 import {CALLBACK_SUCCESS} from "../src/libraries/ConstantsLib.sol";
-import {HashLib} from "../src/ratifiers/libraries/HashLib.sol";
+import {HashLib} from "../src/orders/libraries/HashLib.sol";
 import {MAX_TICK} from "../src/libraries/TickLib.sol";
 import {BaseTest} from "./BaseTest.sol";
 

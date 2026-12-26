@@ -8,12 +8,12 @@ import {IPAT, OptionTerms} from "../interfaces/IPAT.sol";
 import {IOracle} from "../interfaces/IOracle.sol";
 import {IRatifier} from "../interfaces/IRatifier.sol";
 import {IEnterGate} from "../interfaces/IGate.sol";
-import {FullMath} from "./FullMath.sol";
-import {UtilsLib} from "./UtilsLib.sol";
-import {TickLib} from "./TickLib.sol";
-import {SafeTransferLib} from "./SafeTransferLib.sol";
-import {EventsLib} from "./EventsLib.sol";
-import "./ConstantsLib.sol"; // forge-lint: disable-line(unaliased-plain-import)
+import {FullMath} from "../libraries/FullMath.sol";
+import {UtilsLib} from "../libraries/UtilsLib.sol";
+import {TickLib} from "../libraries/TickLib.sol";
+import {SafeTransferLib} from "../libraries/SafeTransferLib.sol";
+import {EventsLib} from "../libraries/EventsLib.sol";
+import "../libraries/ConstantsLib.sol"; // forge-lint: disable-line(unaliased-plain-import)
 
 /// @dev Delegatecall target holding the loan lifecycle: the two-step take and the settlement hooks.
 ///      It accesses Awakening's storage via explicit slot numbers, which MUST mirror Awakening.sol's declaration order.

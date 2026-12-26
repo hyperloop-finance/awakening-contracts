@@ -3,11 +3,11 @@
 pragma solidity ^0.8.0;
 
 import {Market, Offer, CollateralParams} from "../src/interfaces/IAwakening.sol";
-import {IEcrecoverRatifier, Signature} from "../src/ratifiers/interfaces/IEcrecoverRatifier.sol";
+import {IEcrecoverRatifier, Signature} from "../src/orders/interfaces/IEcrecoverRatifier.sol";
 import {WAD} from "../src/libraries/ConstantsLib.sol";
 import {UtilsLib} from "../src/libraries/UtilsLib.sol";
 import {TickLib, MAX_TICK} from "../src/libraries/TickLib.sol";
-import {HashLib} from "../src/ratifiers/libraries/HashLib.sol";
+import {HashLib} from "../src/orders/libraries/HashLib.sol";
 import {BaseTest} from "./BaseTest.sol";
 
 /// @dev Tests covering the merkle/signature flow of `EcrecoverRatifier` end-to-end via `Awakening.take`.

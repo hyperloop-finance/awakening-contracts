@@ -47,11 +47,11 @@ flowchart TD
 
 | Source | Responsibility |
 | --- | --- |
-| [Awakening](src/Awakening.sol) | Market state, authorizations and entry points for offers and loans |
-| [AwakeningLoans](src/libraries/AwakeningLoans.sol) | Fill limits, pending takes, loan balances and repayment accounting |
-| [EcrecoverRatifier](src/ratifiers/EcrecoverRatifier.sol) | Maker signature checks and cancellation of signed roots |
-| [OptionVault](src/vault/OptionVault.sol) | Custody and release of loan tokens during the pending fill |
-| [AttestedPAT](src/pat/AttestedPAT.sol) | Custodian attestation checks, unique trade IDs and option terms |
+| [Awakening](src/core/Awakening.sol) | Market state, authorizations and entry points for offers and loans |
+| [AwakeningLoans](src/loans/AwakeningLoans.sol) | Fill limits, pending takes, loan balances and repayment accounting |
+| [EcrecoverRatifier](src/orders/EcrecoverRatifier.sol) | Maker signature checks and cancellation of signed roots |
+| [OptionVault](src/vaults/OptionVault.sol) | Custody and release of loan tokens during the pending fill |
+| [AttestedPAT](src/options/AttestedPAT.sol) | Custodian attestation checks, unique trade IDs and option terms |
 | [AwakeningSettlement](src/settlement/AwakeningSettlement.sol) | Terminal price, repayment window and allocation of settlement proceeds |
 
 ## Testnet deployments

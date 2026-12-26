@@ -3,8 +3,8 @@ pragma solidity ^0.8.0;
 
 import {TwoStepTakeTest} from "./TwoStepTakeTest.sol";
 import {IAwakening, Offer} from "../src/interfaces/IAwakening.sol";
-import {HashLib} from "../src/ratifiers/libraries/HashLib.sol";
-import {IEcrecoverRatifier, Signature} from "../src/ratifiers/interfaces/IEcrecoverRatifier.sol";
+import {HashLib} from "../src/orders/libraries/HashLib.sol";
+import {IEcrecoverRatifier, Signature} from "../src/orders/interfaces/IEcrecoverRatifier.sol";
 import {EventsLib} from "../src/libraries/EventsLib.sol";
 import {FullMath} from "../src/libraries/FullMath.sol";
 

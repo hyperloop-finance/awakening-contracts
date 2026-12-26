@@ -2,7 +2,7 @@
 pragma solidity 0.8.34;
 import {Test} from "forge-std/Test.sol";
 import {Offer, Market, CollateralParams} from "../src/interfaces/IAwakening.sol";
-import {HashLib} from "../src/ratifiers/libraries/HashLib.sol";
+import {HashLib} from "../src/orders/libraries/HashLib.sol";
 import {TickLib} from "../src/libraries/TickLib.sol";
 
 contract IntegrationOfferVectorTest is Test {

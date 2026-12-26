@@ -14,7 +14,7 @@ import {
 } from "../src/libraries/ConstantsLib.sol";
 import {BaseTest} from "./BaseTest.sol";
 import {IAwakening, Market, CollateralParams} from "../src/interfaces/IAwakening.sol";
-import {Awakening} from "../src/Awakening.sol";
+import {Awakening} from "../src/core/Awakening.sol";
 import {EventsLib} from "../src/libraries/EventsLib.sol";
 
 contract SettersTest is BaseTest {

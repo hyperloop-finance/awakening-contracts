@@ -7,7 +7,7 @@ import {
     COLLATERAL_PARAMS_TYPEHASH,
     MARKET_TYPEHASH,
     OFFER_TYPEHASH
-} from "../src/ratifiers/libraries/HashLib.sol";
+} from "../src/orders/libraries/HashLib.sol";
 import {Market} from "../src/interfaces/IAwakening.sol";
 
 bytes constant COLLATERAL_PARAMS_TYPE = "CollateralParams(address token,address oracle)";

@@ -2,8 +2,8 @@
 pragma solidity ^0.8.0;
 
 import {SignedCollateralTest} from "./SignedCollateralTest.sol";
-import {HashLib} from "../src/ratifiers/libraries/HashLib.sol";
-import {Signature, IEcrecoverRatifier} from "../src/ratifiers/interfaces/IEcrecoverRatifier.sol";
+import {HashLib} from "../src/orders/libraries/HashLib.sol";
+import {Signature, IEcrecoverRatifier} from "../src/orders/interfaces/IEcrecoverRatifier.sol";
 import {IAwakening} from "../src/interfaces/IAwakening.sol";
 
 contract OfferMaxLtvTest is SignedCollateralTest {

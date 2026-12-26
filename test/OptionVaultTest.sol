@@ -5,8 +5,8 @@ pragma solidity ^0.8.0;
 import {Test} from "../lib/forge-std/src/Test.sol";
 import {stdError} from "../lib/forge-std/src/StdError.sol";
 import {ERC20} from "./erc20s/ERC20.sol";
-import {Awakening} from "../src/Awakening.sol";
-import {OptionVault} from "../src/vault/OptionVault.sol";
+import {Awakening} from "../src/core/Awakening.sol";
+import {OptionVault} from "../src/vaults/OptionVault.sol";
 import {IOptionVault} from "../src/interfaces/IOptionVault.sol";
 
 contract OptionVaultTest is Test {

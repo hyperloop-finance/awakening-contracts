@@ -3,7 +3,7 @@
 pragma solidity ^0.8.0;
 
 import {Test} from "../lib/forge-std/src/Test.sol";
-import {AttestedPAT} from "../src/pat/AttestedPAT.sol";
+import {AttestedPAT} from "../src/options/AttestedPAT.sol";
 import {IPAT, OptionTerms} from "../src/interfaces/IPAT.sol";
 
 contract AttestedPATTest is Test {

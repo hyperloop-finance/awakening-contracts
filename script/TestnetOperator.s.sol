@@ -1,9 +1,9 @@
 // SPDX-License-Identifier: MIT
 pragma solidity 0.8.34;
 import {Script,console2} from "forge-std/Script.sol";
-import {Awakening} from "../src/Awakening.sol";
+import {Awakening} from "../src/core/Awakening.sol";
 import {PendingTake} from "../src/interfaces/IAwakening.sol";
-import {AttestedPAT} from "../src/pat/AttestedPAT.sol";
+import {AttestedPAT} from "../src/options/AttestedPAT.sol";
 
 /// Manual chain-97 operator only. No HTTP endpoint, stored key, or claim of Deribit execution.
 /// PENDING_ID / TEST_PREMIUM / TEST_TRADE_ID must be supplied explicitly.

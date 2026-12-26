@@ -2,17 +2,17 @@
 // Copyright (c) 2025 Morpho Association
 pragma solidity 0.8.34;
 
-import {UtilsLib} from "./libraries/UtilsLib.sol";
-import {IdLib} from "./libraries/IdLib.sol";
-import {TickLib} from "./libraries/TickLib.sol";
-import {SafeTransferLib} from "./libraries/SafeTransferLib.sol";
-import {AwakeningLoans} from "./libraries/AwakeningLoans.sol";
-import {EventsLib} from "./libraries/EventsLib.sol";
-import "./libraries/ConstantsLib.sol"; // forge-lint: disable-line(unaliased-plain-import)
-import "./interfaces/ICallbacks.sol"; // forge-lint: disable-line(unaliased-plain-import)
-import {IRatifier} from "./interfaces/IRatifier.sol";
-import {IEnterGate} from "./interfaces/IGate.sol";
-import {IAwakening, Market, Offer, MarketState, Position, PendingTake, Loan} from "./interfaces/IAwakening.sol";
+import {UtilsLib} from "../libraries/UtilsLib.sol";
+import {IdLib} from "../libraries/IdLib.sol";
+import {TickLib} from "../libraries/TickLib.sol";
+import {SafeTransferLib} from "../libraries/SafeTransferLib.sol";
+import {AwakeningLoans} from "../loans/AwakeningLoans.sol";
+import {EventsLib} from "../libraries/EventsLib.sol";
+import "../libraries/ConstantsLib.sol"; // forge-lint: disable-line(unaliased-plain-import)
+import "../interfaces/ICallbacks.sol"; // forge-lint: disable-line(unaliased-plain-import)
+import {IRatifier} from "../interfaces/IRatifier.sol";
+import {IEnterGate} from "../interfaces/IGate.sol";
+import {IAwakening, Market, Offer, MarketState, Position, PendingTake, Loan} from "../interfaces/IAwakening.sol";
 
 /// MARKETS
 /// @dev The maximum time to maturity is 100 years.

@@ -1,6 +1,6 @@
 This folder contains the verification of the Awakening protocol using CVL, Certora's Verification Language.
 
-Awakening is a fixed-rate, non-liquidative lending protocol, see the repository [`README`](../README.md) and [`src/Awakening.sol`](../src/Awakening.sol) for the protocol itself.
+Awakening is a fixed-rate, non-liquidative lending protocol, see the repository [`README`](../README.md) and [`src/core/Awakening.sol`](../src/core/Awakening.sol) for the protocol itself.
 The verified properties are listed below by theme, followed by the verification setup.
 
 > **Status**: the liquidation surface (`liquidate`, `isHealthy`, `lossFactor`, `LLTV`, `LIF`, `maxLif`) was removed from Awakening, so the specs that described it (`Liquidate`, `LossFactor`, `LiquidationBoundedByLIF`, `LiquidationProfitability`, `Healthiness`) and their confs/helper were deleted, together with the remaining stale `liquidate`/`isHealthy`/`lossFactor`/`LLTV`/`LIF`/`maxLif` references across the other specs (`CollateralBitmap`, `ExactMath`, `NoDebtWithoutCollateral` were removed; the mixed specs had their liquidation rules dropped). All remaining specs were renamed `Midnight` → `Awakening`. A new [`PATCoverage.spec`](specs/PATCoverage.spec) states the non-liquidation guarantee.

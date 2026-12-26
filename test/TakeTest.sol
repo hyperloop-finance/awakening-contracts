@@ -3,7 +3,7 @@
 pragma solidity ^0.8.0;
 
 import {IAwakening, Market, Offer, CollateralParams} from "../src/interfaces/IAwakening.sol";
-import {Awakening} from "../src/Awakening.sol";
+import {Awakening} from "../src/core/Awakening.sol";
 import {WAD, CALLBACK_SUCCESS, MAX_CONTINUOUS_FEE, MAX_SETTLEMENT_FEE_0_DAYS} from "../src/libraries/ConstantsLib.sol";
 import {UtilsLib} from "../src/libraries/UtilsLib.sol";
 import {TickLib, MAX_TICK} from "../src/libraries/TickLib.sol";

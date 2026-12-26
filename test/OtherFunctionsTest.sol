@@ -9,7 +9,7 @@ import {
     IRepayCallback,
     IFlashLoanCallback
 } from "../src/interfaces/ICallbacks.sol";
-import {Awakening} from "../src/Awakening.sol";
+import {Awakening} from "../src/core/Awakening.sol";
 import {IdLib} from "../src/libraries/IdLib.sol";
 import {EventsLib} from "../src/libraries/EventsLib.sol";
 

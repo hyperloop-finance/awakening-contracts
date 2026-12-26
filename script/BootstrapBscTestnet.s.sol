@@ -1,9 +1,9 @@
 // SPDX-License-Identifier: MIT
 pragma solidity 0.8.34;
 import {Script, console2} from "forge-std/Script.sol";
-import {Awakening} from "../src/Awakening.sol";
+import {Awakening} from "../src/core/Awakening.sol";
 import {Market, CollateralParams} from "../src/interfaces/IAwakening.sol";
-import {EcrecoverRatifier} from "../src/ratifiers/EcrecoverRatifier.sol";
+import {EcrecoverRatifier} from "../src/orders/EcrecoverRatifier.sol";
 import {TestToken} from "../src/testnet/TestToken.sol";
 import {TestOracle} from "../src/testnet/TestOracle.sol";
 
